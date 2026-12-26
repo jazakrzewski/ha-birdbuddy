@@ -5,8 +5,7 @@ import base64
 import json
 from unittest.mock import AsyncMock, MagicMock, patch
 
-from homeassistant.components.camera import WebRTCError
-from homeassistant.components.camera.webrtc import DATA_WEBRTC_PROVIDERS
+from homeassistant.components.camera.webrtc import DATA_WEBRTC_PROVIDERS, WebRTCError
 from homeassistant.exceptions import HomeAssistantError
 import pytest
 
@@ -74,6 +73,12 @@ def fast(monkeypatch):
     monkeypatch.setattr(camera_module, "KEEP_SECONDS", 0.02)
 
 
+@pytest.fixture(autouse=True)
+def no_state_writes(monkeypatch):
+    """Skip state writes, because these cameras are not added to a platform."""
+    monkeypatch.setattr(BirdBuddyLiveCamera, "async_write_ha_state", MagicMock())
+
+
 @pytest.fixture
 def provider(hass):
     """Register a stand-in for go2rtc."""
@@ -89,7 +94,6 @@ def _camera(hass, client):
     device = BirdBuddyDevice({"__typename": "FeederForOwner", "id": "f1", "name": "BB"})
     camera = BirdBuddyLiveCamera(hass, device, MagicMock(client=client))
     camera.hass = hass
-    camera.async_write_ha_state = MagicMock()
     camera._relay = MagicMock(
         start=AsyncMock(return_value="ws://127.0.0.1:1/x"), stop=AsyncMock()
     )

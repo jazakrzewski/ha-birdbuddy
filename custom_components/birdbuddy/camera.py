@@ -9,16 +9,13 @@ import time
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
-from homeassistant.components.camera import (
-    Camera,
-    CameraEntityFeature,
-    WebRTCError,
-    WebRTCMessage,
-    WebRTCSendMessage,
-)
+from homeassistant.components.camera import Camera, CameraEntityFeature
 from homeassistant.components.camera.webrtc import (
     DATA_WEBRTC_PROVIDERS,
     CameraWebRTCProvider,
+    WebRTCError,
+    WebRTCMessage,
+    WebRTCSendMessage,
 )
 from homeassistant.components.image import async_get_image
 from homeassistant.config_entries import ConfigEntry
