@@ -20,6 +20,13 @@
 # https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/releases/tag/0.13.345
 pytest-homeassistant-custom-component == 0.13.345
 
+# Home Assistant pins these in its component manifests (bluetooth and camera), but
+# phacc does not. It leaves habluetooth unpinned, and a newer one breaks the fixtures
+# that every test uses. It does not install PyTurboJPEG, which the camera component
+# imports. Move both with phacc, to the versions in those manifests.
+habluetooth == 6.26.2
+PyTurboJPEG == 1.8.3
+
 # Linters / type-checker, independent of the HA version.
 ruff ~= 0.16.6
 pyright ~= 1.1.414

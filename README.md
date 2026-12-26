@@ -76,6 +76,7 @@ account. See below for the entities available.
 | `Audio`          | `switch`        | Whether recorded visitor videos will include audio.                                                                                |
 | `Battery`        | `sensor`        | Current Bird Buddy battery percentage                                                                                              |
 | `Charging`       | `binary_sensor` | Whether the Bird Buddy is currently charging                                                                                       |
+| `Live`           | `camera`        | Live view, started only while somebody is watching. See [Live view](#live-view).                                                   |
 | `Off-Grid`       | `switch`        | Present and toggle Off-Grid status (owners only)                                                                                   |
 | `Power Profile`  | `select`        | Choose between the Power Profile settings the feeder reports.                                                                      |
 | `Recent Visitor` | `sensor`        | State represents the most recent visitor's bird species name, and the `entity_picture` points to the first image on that postcard. |
@@ -91,6 +92,20 @@ example, the Temperature and Food Level sensors are not yet enabled by
 Bird Buddy).
 
 More entities may be added in the future.
+
+## Live view
+
+This fork of [jhansche/ha-birdbuddy](https://github.com/jhansche/ha-birdbuddy)
+adds a `Live` camera. It was tested with a Bird Buddy Nook only, and it needs
+the `go2rtc` integration that Home Assistant sets up by default.
+
+- The feeder cannot detect birds while it is streaming, and streaming uses
+  battery. The live view therefore starts only when somebody opens the camera,
+  and stops after 5 minutes or shortly after it is closed.
+- One screen can watch at a time. A live view that is open in the Bird Buddy
+  app is left alone.
+- The still picture is the latest visitor. On a dashboard, leave the card's
+  camera view on "auto", because "live" starts the feeder on every page load.
 
 ## Media
 

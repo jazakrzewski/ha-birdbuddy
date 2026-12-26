@@ -1,6 +1,9 @@
 {
   "domain": "birdbuddy",
   "name": "Bird Buddy",
+  "after_dependencies": [
+    "go2rtc"
+  ],
   "codeowners": [
     "@jhansche"
   ],
@@ -19,6 +22,6 @@
     "pybirdbuddy==0.1.0"
   ],
   "ssdp": [],
-  "version": "0.1.1",
+  "version": "2026.12.0",
   "zeroconf": []
 }
