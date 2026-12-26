@@ -22,6 +22,7 @@ from .hass_util import _find_coordinator_by_feeder
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
+    Platform.CAMERA,
     Platform.IMAGE,
     Platform.SELECT,
     Platform.SENSOR,
