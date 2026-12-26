@@ -40,7 +40,7 @@ def _watching(state, config=None, *, other=False):
 class _Client:
     """A Bird Buddy client that answers live view requests from a script."""
 
-    def __init__(self, *script):
+    def __init__(self, *script: dict | Exception) -> None:
         """Remember the answers to give while starting."""
         self.script = list(script) or [
             _watching("REQUESTED"),
@@ -59,6 +59,11 @@ class _Client:
                 raise answer
             return {"field": answer}
         return {"field": {"state": self.state}}
+
+
+def _live(client):
+    """Build a live view that uses a stand-in client."""
+    return LiveView(client, "f1")
 
 
 @pytest.fixture(autouse=True)
@@ -107,7 +112,7 @@ async def test_refused_start_stops_nothing(answer, message):
     """A view this entity did not start is reported and left alone."""
     client = _Client(answer)
     with pytest.raises(LiveViewError, match=message):
-        await LiveView(client, "f1").start()
+        await _live(client).start()
     assert client.calls == ["start"]
 
 
@@ -116,14 +121,14 @@ async def test_start_survives_server_hiccups():
     client = _Client(
         _watching("REQUESTED"), RuntimeError(), _watching("ACTIVE", _CONFIG)
     )
-    assert await LiveView(client, "f1").start() == _CONFIG
+    assert await _live(client).start() == _CONFIG
 
 
 async def test_failed_start_is_stopped():
     """A view that was requested but never came up is stopped."""
     client = _Client(_watching("REQUESTED"), RuntimeError())
     with pytest.raises(LiveViewError, match="not answering"):
-        await LiveView(client, "f1").start()
+        await _live(client).start()
     assert client.calls[-1] == "stop"
 
 

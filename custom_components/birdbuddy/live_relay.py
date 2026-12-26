@@ -48,7 +48,7 @@ class FeederMessages:
             return []
         try:
             kind = json.loads(text).get("messageType")
-        except (ValueError, AttributeError):
+        except ValueError, AttributeError:
             return []
         if kind == "ICE_CANDIDATE" and not self._answered:
             self._early.append(text)

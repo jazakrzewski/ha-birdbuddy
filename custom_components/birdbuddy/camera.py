@@ -51,11 +51,11 @@ _LIMIT_MESSAGE = (
     "The live view stopped to save the feeder's battery. Open it again in a moment."
 )
 _PLACEHOLDER = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1080">'
-    '<rect width="1680" height="1080" fill="#37474f"/>'
-    '<text x="840" y="560" fill="#eceff1" font-family="sans-serif" font-size="64" '
-    'text-anchor="middle">Open to start the live view</text></svg>'
-).encode()
+    b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1080">'
+    b'<rect width="1680" height="1080" fill="#37474f"/>'
+    b'<text x="840" y="560" fill="#eceff1" font-family="sans-serif" font-size="64" '
+    b'text-anchor="middle">Open to start the live view</text></svg>'
+)
 
 
 async def async_setup_entry(
